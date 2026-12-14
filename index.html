@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rama Shop Manager">
+  <title>Rama Shop Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><div><strong>Rama Shop</strong><small>Manager</small></div></div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="inventory"><span>▦</span> Inventory</button>
+        <button class="nav-item" data-page="sales"><span>₹</span> Sales &amp; Billing</button>
+        <button class="nav-item" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-item" data-page="expenses"><span>↗</span> Expenses</button>
+        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Data is saved automatically in this browser.</p>
+        <div class="sidebar-actions">
+          <button class="text-button" id="settingsButton">⚙ Settings</button>
+          <button class="text-button" id="profileButton">♙ Profile</button>
+          <button class="text-button" id="resetDataButton">Reset demo data</button>
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="topbar-actions"><div class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search products..." aria-label="Search products"></div><button class="primary-button" id="quickSaleButton">+ New Sale</button></div>
+      </header>
+      <section class="page active" id="dashboard-page">
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="dashboard-grid">
+          <article class="card wide-card"><div class="card-header"><div><p class="eyebrow">Overview</p><h2>Weekly Sales</h2></div><select id="chartRange"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></div><div class="chart" id="salesChart"></div></article>
+          <article class="card"><div class="card-header"><div><p class="eyebrow">Attention needed</p><h2>Low Stock</h2></div><button class="text-button" data-go-to="inventory">View all</button></div><div class="alert-list" id="lowStockList"></div></article>
+          <article class="card wide-card"><div class="card-header"><div><p class="eyebrow">Latest activity</p><h2>Recent Sales</h2></div><button class="text-button" data-go-to="sales">View all</button></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>Amount</th><th>Date</th></tr></thead><tbody id="recentSalesTable"></tbody></table></div></article>
+          <article class="card"><div class="card-header"><div><p class="eyebrow">Fast access</p><h2>Quick Actions</h2></div></div><div class="quick-actions"><button data-go-to="inventory" data-action="add-product">+ Add Product</button><button data-go-to="sales" data-action="new-sale">+ Create Invoice</button><button data-go-to="customers" data-action="add-customer">+ Add Customer</button><button data-go-to="expenses" data-action="add-expense">+ Add Expense</button></div></article>
+        </div>
+      </section>
+      <section class="page" id="inventory-page">
+        <div class="section-toolbar"><div><p class="eyebrow">Stock control</p><h2>Inventory</h2></div><button class="primary-button" id="addProductButton">+ Add Product</button></div>
+        <div class="filter-bar"><input id="inventorySearch" type="search" placeholder="Search by name or SKU"><select id="categoryFilter"><option value="">All categories</option></select><select id="stockFilter"><option value="">All stock levels</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
+        <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Cost</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div>
+      </section>
+      <section class="page" id="sales-page">
+        <div class="section-toolbar"><div><p class="eyebrow">Billing desk</p><h2>Sales &amp; Billing</h2></div><button class="primary-button" id="newSaleButton">+ New Sale</button></div>
+        <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Items</th><th>Subtotal</th><th>Discount</th><th>Total</th><th>Payment</th><th>Date</th><th>Action</th></tr></thead><tbody id="salesTable"></tbody></table></div></div>
+      </section>
+      <section class="page" id="customers-page">
+        <div class="section-toolbar"><div><p class="eyebrow">Customer directory</p><h2>Customers</h2></div><button class="primary-button" id="addCustomerButton">+ Add Customer</button></div>
+        <div class="filter-bar"><input id="customerSearch" type="search" placeholder="Search customer name or phone"></div><div class="customer-grid" id="customerGrid"></div>
+      </section>
+      <section class="page" id="expenses-page">
+        <div class="section-toolbar"><div><p class="eyebrow">Daily spending</p><h2>Expenses</h2></div><button class="primary-button" id="addExpenseButton">+ Add Expense</button></div>
+        <div class="stats-grid compact" id="expenseStats"></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expensesTable"></tbody></table></div></div>
+      </section>
+      <section class="page" id="reports-page">
+        <div class="section-toolbar"><div><p class="eyebrow">Business insights</p><h2>Reports</h2></div><button class="secondary-button" id="exportButton">Export CSV</button></div>
+        <div class="stats-grid" id="reportStats"></div>
+        <div class="dashboard-grid"><article class="card wide-card"><div class="card-header"><div><p class="eyebrow">Profitability</p><h2>Sales, Costs &amp; Expenses</h2></div></div><div class="comparison-chart" id="comparisonChart"></div></article><article class="card"><div class="card-header"><div><p class="eyebrow">Top movers</p><h2>Best Selling Products</h2></div></div><div class="rank-list" id="topProductsList"></div></article></div>
+        <article class="card table-card" style="margin-top:16px"><div class="card-header"><div><p class="eyebrow">Historical cost</p><h2>Per-Item Profit</h2></div></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Item</th><th>Qty</th><th>Sale Price</th><th>Cost at Sale</th><th>Profit</th></tr></thead><tbody id="itemProfitTable"></tbody></table></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><h2 id="modalTitle">Modal</h2><button class="icon-button" id="closeModalButton" aria-label="Close modal">×</button></div><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
